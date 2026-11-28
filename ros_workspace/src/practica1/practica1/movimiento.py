@@ -5,6 +5,7 @@ from math import cos, pi, sin
 import rclpy
 
 from practica1.control_robot import ControlRobot
+from std_msgs.msg import String
 
 HOME = [0, -pi / 2, -pi / 2, -pi / 2, pi / 2, 0]
 
@@ -37,6 +38,11 @@ def trayectoria_circular(control: ControlRobot) -> bool:
 def main():
     rclpy.init()
     control = ControlRobot()
+    pub = control.create_publisher(String, "/trayectoria", 10)
+    print("Esperando a que el suscriptor se conecte...")
+    while pub.get_subscription_count() == 0:
+        time.sleep(0.1)
+    print("Suscriptor detectado.")
 
     trayectorias = [
         ("joint", trayectoria_joint),
@@ -50,7 +56,11 @@ def main():
             control.mover_articulaciones(HOME)
             time.sleep(1.0)
 
+            pub.publish(String(data=nombre))
+            time.sleep(0.2)
             ok = funcion(control)
+            time.sleep(0.5)
+            pub.publish(String(data="parar"))
             time.sleep(0.5)
             print(f"Resultado: {'OK' if ok else 'FALLO'}")
 
