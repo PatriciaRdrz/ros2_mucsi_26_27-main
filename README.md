@@ -67,6 +67,14 @@ En otra terminal del contenedor, mientras se mueve el robot:
 ros2 topic echo /datos_articulaciones
 ```
 
+### Generar gráficas
+
+En una terminal del contenedor, despues de generar los csv:
+
+```bash
+ros2 run practica1 graficas
+```
+
 ## Resultados
 
 Se generan en `ros_workspace/resultados_practica1/`:
