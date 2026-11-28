@@ -4,6 +4,7 @@ from sensor_msgs.msg import JointState
 from std_msgs.msg import String
 import csv
 import os
+from practica1_msgs.msg import DatosArticulaciones
 
 CARPETA = "/home/laboratorio/ros_workspace/resultados_practica1"
 UMBRAL_MOVIMIENTO = 1e-3
@@ -16,6 +17,7 @@ class Suscriptor(Node):
         super().__init__("suscriptor")
         self.create_subscription(JointState, "/joint_states", self.callback, 50)
         self.create_subscription(String, "/trayectoria", self.cb_trayectoria, 10)
+        self.pub = self.create_publisher(DatosArticulaciones, "datos_articulaciones", 10)
         self.anterior = None
         self.trayectoria = None
         self.datos = {}
@@ -69,6 +71,15 @@ class Suscriptor(Node):
         if SOLO_MOVIMIENTO and max(abs(v) for v in vel) < UMBRAL_MOVIMIENTO:
             return
         self.datos[nombre].append((t, pos, vel, acc))
+        m = DatosArticulaciones()
+        m.tiempo = t
+        m.trayectoria = nombre
+        m.nombres = list(ARTICULACIONES)
+        m.posicion = [float(x) for x in pos]
+        m.velocidad = [float(x) for x in vel]
+        m.aceleracion = [float(x) for x in acc]
+        self.pub.publish(m)
+
         if len(self.datos.get(nombre, [])) % 50 == 0:
             self.get_logger().info(f"Muestras guardadas: {len(self.datos.get(nombre, []))}")
 
