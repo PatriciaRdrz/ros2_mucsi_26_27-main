@@ -25,6 +25,7 @@ setup(
     entry_points={
         'console_scripts': [
             'suscriptor = practica1.suscriptor:main',
+            'movimiento = practica1.movimiento:main',
         ],
     },
 )
