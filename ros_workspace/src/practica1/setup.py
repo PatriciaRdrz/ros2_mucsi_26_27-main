@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'suscriptor = practica1.suscriptor:main',
         ],
     },
 )
