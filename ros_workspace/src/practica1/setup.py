@@ -26,6 +26,7 @@ setup(
         'console_scripts': [
             'suscriptor = practica1.suscriptor:main',
             'movimiento = practica1.movimiento:main',
+            'graficas = practica1.graficas:main',
         ],
     },
 )
