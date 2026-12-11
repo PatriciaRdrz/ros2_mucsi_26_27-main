@@ -30,6 +30,7 @@ setup(
         'console_scripts': [
             'suscriptor_imagenes = practica2.suscriptor_imagenes:main',
             'corrector = practica2.corrector:main',
+            'visor_camara = practica2.visor_camara:main',
         ],
     },
 )
